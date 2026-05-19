@@ -100,10 +100,39 @@ pip install numpy pandas mne scipy scikit-learn einops matplotlib seaborn pygsp 
 
 #### 2. Prepare Data
 
-Ensure the dataset path is correctly configured. Modify the data path in relevant scripts:
+##### Download the ds004504 dataset
+
+The full dataset is roughly **5.4 GB**, so make sure you have enough free disk space before starting. Pick one of the methods below.
+
+**Option A: `openneuro-py` (recommended, pure Python)**
+
+```bash
+pip install openneuro-py
+python -m openneuro download --dataset=ds004504 --target-dir=./data/ds004504
+```
+
+Re-running the same command resumes an interrupted download.
+
+**Option B: AWS CLI (fastest)**
+
+```bash
+# No AWS account required — OpenNeuro exposes a public S3 mirror
+aws s3 sync --no-sign-request s3://openneuro.org/ds004504 ./data/ds004504
+```
+
+**Option C: DataLad (with version control)**
+
+```bash
+datalad install https://github.com/OpenNeuroDatasets/ds004504.git ./data/ds004504
+cd ./data/ds004504 && datalad get .
+```
+
+##### Configure the data path
+
+After downloading, update the data path in the relevant scripts:
 
 ```python
-BASE_DIR = '/path/to/your/data'
+BASE_DIR = '/path/to/your/data'          # e.g. './data'
 DATASET_DIR = os.path.join(BASE_DIR, 'ds004504')
 ```
 

@@ -1,0 +1,7 @@
+# Rebuttal-related (local only, not for upstream repo)
+rebuttal.md
+rebuttal.txt
+rebuttal_exp/subject_split/
+reviewer
+reference/
+data/

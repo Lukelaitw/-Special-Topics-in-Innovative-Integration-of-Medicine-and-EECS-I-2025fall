@@ -1,0 +1,12 @@
+=== START cnn_only at 21:32:09 ===
+variant=cnn_only, device=cuda, epochs=300, patience=30
+train=(11889, 1, 19, 1000), val=(12286, 1, 19, 1000)
+params: 666,419
+epoch   1/300  loss=1.0952  val=0.4067  best=0.0000  dt=974.5s
+epoch   2/300  loss=1.0887  val=0.4222  best=0.4067  dt=970.0s
+epoch   3/300  loss=1.0458  val=0.5590  best=0.4222  dt=942.8s
+epoch   4/300  loss=0.8761  val=0.6671  best=0.5590  dt=894.9s
+epoch   5/300  loss=0.7317  val=0.7170  best=0.6671  dt=892.1s
+epoch   6/300  loss=0.6661  val=0.7368  best=0.7170  dt=894.1s
+epoch   7/300  loss=0.6312  val=0.7364  best=0.7368  dt=894.6s
+epoch   8/300  loss=0.6092  val=0.7287  best=0.7368  dt=889.4s

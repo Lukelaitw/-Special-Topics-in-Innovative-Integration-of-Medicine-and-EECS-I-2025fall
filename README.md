@@ -99,10 +99,39 @@ pip install numpy pandas mne scipy scikit-learn einops matplotlib seaborn pygsp 
 
 #### 2. 準備數據
 
-確保數據集路徑正確設置。在相關腳本中修改數據路徑：
+##### 下載 ds004504 資料集
+
+本專案提供以下幾種下載方式，請依環境擇一使用。完整資料集約 **5.4 GB**，建議下載前先確認磁碟剩餘空間。
+
+**方法 A：使用 `openneuro-py`（推薦，純 Python）**
+
+```bash
+pip install openneuro-py
+python -m openneuro download --dataset=ds004504 --target-dir=./data/ds004504
+```
+
+中斷後重新執行同一指令即可續傳。
+
+**方法 B：使用 AWS CLI（速度較快）**
+
+```bash
+# 不需 AWS 帳號，OpenNeuro 提供公開 S3 mirror
+aws s3 sync --no-sign-request s3://openneuro.org/ds004504 ./data/ds004504
+```
+
+**方法 C：使用 DataLad（支援版本控管）**
+
+```bash
+datalad install https://github.com/OpenNeuroDatasets/ds004504.git ./data/ds004504
+cd ./data/ds004504 && datalad get .
+```
+
+##### 設定資料路徑
+
+下載完成後，在相關腳本中修改數據路徑：
 
 ```python
-BASE_DIR = '/path/to/your/data'
+BASE_DIR = '/path/to/your/data'          # 例：'./data'
 DATASET_DIR = os.path.join(BASE_DIR, 'ds004504')
 ```
 
